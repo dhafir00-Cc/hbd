@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday Party Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="party-shell">
+      <section class="control-panel" aria-label="Panel pesta">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="headline">
+          <p class="eyebrow">Birthday party lab</p>
+          <h1 id="greeting">Selamat ulang tahun, bintang pesta.</h1>
+        </div>
+
+        <label class="name-field" for="guestName">
+          <span>Nama</span>
+          <input id="guestName" type="text" maxlength="24" placeholder="Tulis nama di sini" />
+        </label>
+
+        <div class="toolbar" aria-label="Kontrol pesta">
+          <button class="primary-button" id="confettiButton" type="button">Confetti</button>
+          <button class="icon-button" id="musicButton" type="button" aria-pressed="false" title="Musik">
+            <span class="music-icon" aria-hidden="true"></span>
+            <span class="sr-only">Musik</span>
+          </button>
+          <button class="icon-button" id="resetButton" type="button" title="Reset">
+            <span class="reset-icon" aria-hidden="true"></span>
+            <span class="sr-only">Reset</span>
+          </button>
+        </div>
+
+        <div class="theme-swatches" aria-label="Warna pesta">
+          <button class="swatch active" type="button" data-theme="coral" style="--swatch: #ff5f57" title="Coral"></button>
+          <button class="swatch" type="button" data-theme="mint" style="--swatch: #00b894" title="Mint"></button>
+          <button class="swatch" type="button" data-theme="sun" style="--swatch: #f5b700" title="Sun"></button>
+          <button class="swatch" type="button" data-theme="sky" style="--swatch: #3b82f6" title="Sky"></button>
+        </div>
+
+        <div class="stats-grid" aria-live="polite">
+          <div>
+            <span>Balon</span>
+            <strong id="score">0</strong>
+          </div>
+          <div>
+            <span>Lilin</span>
+            <strong id="candleCount">5</strong>
+          </div>
+          <div>
+            <span>Mode</span>
+            <strong id="partyMode">Calm</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage" aria-label="Area pesta">
+        <div class="top-strip">
+          <div class="wish-box">
+            <p id="wishText">Semoga harimu manis, ramai, dan penuh cerita baru.</p>
+            <button id="wishButton" class="small-button" type="button">Acak Wish</button>
+          </div>
+          <button class="small-button outline" id="surpriseButton" type="button">Surprise</button>
+        </div>
+
+        <div class="party-scene">
+          <div class="balloon-field" id="balloonField" aria-label="Balon pesta"></div>
+
+          <div class="cake-zone" aria-label="Kue ulang tahun">
+            <div class="sparkle-ring" aria-hidden="true"></div>
+            <div class="cake" id="cake">
+              <div class="candles" aria-label="Lilin kue">
+                <button class="candle" type="button" aria-label="Lilin 1"><span></span></button>
+                <button class="candle" type="button" aria-label="Lilin 2"><span></span></button>
+                <button class="candle" type="button" aria-label="Lilin 3"><span></span></button>
+                <button class="candle" type="button" aria-label="Lilin 4"><span></span></button>
+                <button class="candle" type="button" aria-label="Lilin 5"><span></span></button>
+              </div>
+              <div class="frosting frosting-top"></div>
+              <div class="cake-layer layer-top"></div>
+              <div class="frosting frosting-mid"></div>
+              <div class="cake-layer layer-bottom"></div>
+              <div class="plate"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="memory-row">
+          <label class="note-card" for="messageInput">
+            <span>Pesan kecil</span>
+            <textarea id="messageInput" maxlength="120" placeholder="Tulis harapan singkat..."></textarea>
+          </label>
+          <div class="countdown-card">
+            <span>Party meter</span>
+            <div class="meter">
+              <span id="meterFill"></span>
+            </div>
+            <strong id="meterLabel">Ready</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
